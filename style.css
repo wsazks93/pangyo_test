@@ -1,0 +1,179 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+body {
+    margin: 0;
+    padding: 0;
+    padding-bottom: 40px;
+    font-family: 'Pretendard', 'Apple SD Gothic Neo', sans-serif;
+    background-color: #FFFFFF;
+    line-height: 1.6;
+}
+
+#card-container {
+    padding: 12px;
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+
+@media (min-width: 768px) {
+    #card-container {
+        padding: 24px;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+    }
+}
+
+.toss-card {
+    background-color: #F2F4F6;
+    border-radius: 20px;
+    padding: 24px;
+    box-sizing: border-box;
+    transition: transform 0.2s, background-color 0.2s;
+    overflow: hidden;
+}
+.toss-card:hover {
+    background-color: #EBEEF1;
+}
+
+/* ========== 카드 내부 Flexbox 레이아웃 (좌: 지도 / 우: 텍스트) ========== */
+.card-content-wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start; /* 상단 정렬 */
+}
+
+/* 좌측 120px 고정 썸네일 영역 */
+.card-thumb-area {
+    flex-shrink: 0;
+    width: 120px;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-thumb-img {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    object-fit: cover;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    background-color: #E8F3FF; /* 이미지 로딩 전 배경 */
+    border: 1px solid #D1E4FF;
+    transition: transform 0.2s;
+}
+
+.card-thumb-area:hover .card-thumb-img {
+    transform: scale(1.05); /* 클릭 유도 */
+}
+
+/* 이미지 로드 실패 시 나타날 우아한 플레이스홀더 패턴 */
+.card-thumb-placeholder {
+    width: 120px;
+    height: 120px;
+    border-radius: 16px;
+    background: radial-gradient(circle at 20% 30%, rgba(49, 130, 246, 0.08) 0%, transparent 45%),
+                linear-gradient(135deg, #F9FBFC, #E2ECFA);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.8rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    border: 1px solid #D1E4FF;
+    text-decoration: none;
+    transition: transform 0.2s;
+}
+
+.card-thumb-area:hover .card-thumb-placeholder {
+    transform: scale(1.05);
+}
+
+.placeholder-text {
+    font-size: 0.75rem;
+    color: #3182F6;
+    font-weight: 700;
+    margin-top: 6px;
+    letter-spacing: -0.3px;
+}
+
+/* 우측 식당 정보 영역 */
+.card-body-area {
+    flex-grow: 1;
+    min-width: 0; /* flex 자식의 축소버그(텍스트 길이 오버플로우) 방지 */
+}
+/* ============================================================= */
+
+.toss-card-title {
+    font-size: 1.35rem; /* 사이즈 살짝 콤팩트하게 조율 */
+    font-weight: 600;
+    color: #191F28;
+    margin: 0 0 4px 0;
+    letter-spacing: -0.3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; /* 너무 긴 이름은 줄임표 */
+}
+
+.toss-card-info {
+    font-size: 0.85rem;
+    color: #8B95A1;
+    font-weight: 400;
+    margin: 0 0 16px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.toss-tag {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #FFFFFF;
+    color: #3182F6;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 0.8rem;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.03);
+}
+
+/* 감성 스코어 */
+.bar-row {
+    display: flex;
+    align-items: center;
+    margin-bottom: 8px; /* 바 간격 좁힘 */
+    font-size: 0.85rem;
+    color: #4E5968;
+    font-weight: 500;
+}
+
+.bar-label {
+    width: 65px; /* 폭 최적화 */
+}
+
+.bar-bg {
+    flex-grow: 1;
+    height: 5px;
+    background-color: #D1D6DB;
+    border-radius: 6px;
+    margin: 0 12px;
+    position: relative;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: #3182F6;
+    border-radius: 6px;
+    transition: width 0.8s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.bar-pct {
+    width: 25px;
+    text-align: right;
+    color: #3182F6;
+    font-weight: 600;
+    font-size: 0.8rem;
+}

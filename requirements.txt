@@ -1,0 +1,6 @@
+streamlit
+pandas
+requests
+sqlalchemy
+pydeck
+python-dotenv
